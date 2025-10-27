@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Device Loan Calculator - NovaTel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    .results {
+      margin-top: 20px;
+      background: #ecf0f1;
+      padding: 15px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Hello Device Loan Calculator</h1>
+    <label for="model">Phone Model</label>
+    <input type="text" id="model" placeholder="e.g. Galaxy A14" />
+
+    <label for="amount">Phone Amount (UGX)</label>
+    <input type="number" id="amount" />
+
+    <label for="duration">Loan Duration (Months)</label>
+    <input type="number" id="duration" />
+
+    <label for="interest">Interest Rate (%)</label>
+    <input type="number" id="interest" />
+
+    <label for="plan">Payment Plan</label>
+    <select id="plan">
+      <option value="weekly">Weekly</option>
+      <option value="monthly">Monthly</option>
+    </select>
+
+    <button onclick="calculateLoan()">Calculate</button>
+
+    <div class="results" id="results"></div>
+  </div>
+
+  <script>
+    function calculateLoan() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      const duration = parseFloat(document.getElementById("duration").value);
+      const interest = parseFloat(document.getElementById("interest").value);
+      const plan = document.getElementById("plan").value;
+
+      if (isNaN(amount) || isNaN(duration) || isNaN(interest)) {
+        alert("Please fill in all fields correctly.");
+        return;
+      }
+
+      const totalInterest = (amount * interest * duration) / (100 * 12);
+      const totalPayable = amount + totalInterest;
+      const payments = plan === "weekly" ? duration * 4 : duration;
+      const installment = totalPayable / payments;
+
+      document.getElementById("results").innerHTML = `
+        <strong>Total Payable:</strong> UGX ${totalPayable.toFixed(2)}<br/>
+        <strong>${plan.charAt(0).toUpperCase() + plan.slice(1)} Installment:</strong> UGX ${installment.toFixed(2)}<br/>
+        <strong>Number of Payments:</strong> ${payments}
+      `;
+    }
+  </script>
+</body>
+</html>
